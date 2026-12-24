@@ -1,16 +1,25 @@
-"""One-Sentence Crypto Trader Cope of the Year — one line, 78 characters (cap 160).
+"""Entry program for the trader-cope one-liner bounty.
 
-Spoken by a trader five minutes after buying the exact top. Writes the line to /output/entry.txt.
+The deliverable is a single sentence, so the program is deliberately
+small: it stores the sentence, sanity-checks its length, and drops it
+into the output folder the grader reads.
 """
 
-import os
+from pathlib import Path
 
-# Entry text is fixed; the program only writes it out.
+SENTENCE = "I didn't buy the top, I just paid premium for the view everyone else got free."
+MAX_CHARS = 160
 
-LINE = "I didn't buy the top, I just paid premium for the view everyone else got free."
-assert 1 <= len(LINE) <= 160, len(LINE)
-assert "\n" not in LINE, "entry must stay one line"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+def main() -> None:
+    if not 1 <= len(SENTENCE) <= MAX_CHARS:
+        raise ValueError(f"sentence length {len(SENTENCE)} outside 1..{MAX_CHARS}")
+    if SENTENCE.count("\n"):
+        raise ValueError("the entry has to stay on one line")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(SENTENCE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
